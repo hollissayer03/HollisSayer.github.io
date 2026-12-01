@@ -53,3 +53,32 @@ const videoSources = Array.from(document.querySelectorAll('video source'), sourc
 window.addEventListener('pageshow', event => {
  if (event.persisted) videoSources.forEach(([source, src]) => { if (src) source.setAttribute('src', src); });
 });
+
+// Open linked project images in an in-page viewer instead of a new tab.
+(() => {
+ const box = document.createElement('div');
+ box.className = 'lightbox';
+ box.hidden = true;
+ box.setAttribute('role', 'dialog');
+ box.setAttribute('aria-modal', 'true');
+ box.innerHTML = '<button type="button" aria-label="Close image">×</button><img alt=""><p></p>';
+ document.body.appendChild(box);
+ const boxImg = box.querySelector('img');
+ const boxText = box.querySelector('p');
+ const close = () => { box.hidden = true; boxImg.removeAttribute('src'); document.body.style.overflow = ''; };
+ document.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href]');
+  if (!link || !link.querySelector('img') || !/\.(jpe?g|png|gif|webp)$/i.test(link.getAttribute('href'))) return;
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const img = link.querySelector('img');
+  const caption = link.closest('figure')?.querySelector('figcaption')?.textContent || img.alt || '';
+  boxImg.src = link.href;
+  boxImg.alt = img.alt;
+  boxText.textContent = caption.replace(/\s*·\s*Click to enlarge\.?\s*$/i, '');
+  box.hidden = false;
+  document.body.style.overflow = 'hidden';
+ });
+ box.addEventListener('click', close);
+ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !box.hidden) close(); });
+})();
