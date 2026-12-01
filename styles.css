@@ -590,3 +590,10 @@ a,button{touch-action:manipulation}.button,.nav nav a::after{transition:none}
 .evidence-grid>.project-evidence:last-child:nth-child(odd){grid-column:1/-1}
 .evidence-grid>.project-evidence:last-child:nth-child(odd) img{height:auto;max-height:min(720px,80vh)}
 @media(max-width:760px){.evidence-grid .project-evidence img{height:auto;max-height:min(520px,70vh)}}
+
+/* Enlarge hint without caption text */
+.project-evidence a,.teaching-image,.terrain-stage figure>a{position:relative;display:block}
+.project-evidence a::after,.teaching-image::after,.terrain-stage figure>a::after{content:'⤢';position:absolute;right:10px;bottom:10px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(13,17,40,.75);color:#fff;font-size:16px;line-height:1;opacity:.75;transition:opacity .15s;pointer-events:none}
+.project-evidence a:hover::after,.teaching-image:hover::after,.terrain-stage figure>a:hover::after{opacity:1}
+.lightbox.is-loading img{opacity:.35}
+@media(max-width:760px){.lightbox{padding:12px}.lightbox img{height:calc(100vh - 90px)}}

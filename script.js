@@ -73,7 +73,12 @@ window.addEventListener('pageshow', event => {
   event.preventDefault();
   const img = link.querySelector('img');
   const caption = link.closest('figure')?.querySelector('figcaption')?.textContent || img.alt || '';
-  boxImg.src = link.href;
+  // Show the image already on the page straight away, then swap to the full file.
+  box.classList.add('is-loading');
+  boxImg.onload = () => box.classList.remove('is-loading');
+  boxImg.onerror = () => { close(); window.location.href = link.href; };
+  boxImg.src = img.currentSrc || link.href;
+  if (boxImg.src !== link.href) boxImg.src = link.href;
   boxImg.alt = img.alt;
   boxText.textContent = caption.replace(/\s*·\s*Click to enlarge\.?\s*$/i, '');
   box.hidden = false;
